@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neuroanatomy — Introduction</title>
+  <meta name="description" content="A concise, interactive introduction to neuroanatomy: brain regions, cells, white-matter tracts, and functional areas." />
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#7dd3fc;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxwidth:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#051022);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--maxwidth);
+      margin:0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .logo {
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      width:64px;height:64px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 28px rgba(6,11,18,0.6);
+      font-weight:700;color:#022;
+      font-family:monospace;
+    }
+    h1{margin:0;font-size:1.5rem}
+    header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* ---------- Layout ---------- */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    /* ---------- Card ---------- */
+    .card{
+      background:linear-gradient(180deg,var(--card),rgba(7,12,20,0.8));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card h2{margin:0 0 8px 0}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero img {
+      width:180px;
+      height:auto;
+      border-radius:12px;
+      flex-shrink:0;
+    }
+
+    /* ---------- Nav ---------- */
+    nav .nav-list{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{
+      background:var(--glass);
+      padding:6px 10px;border-radius:999px;font-size:0.9rem;color:var(--muted);
+      cursor:pointer;border:1px solid rgba(255,255,255,0.02);
+    }
+    .pill:focus{outline:2px solid rgba(125,211,252,0.12)}
+
+    /* ---------- Section content ---------- */
+    section{margin-bottom:18px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:700px){ .two-col{grid-template-columns:1fr} }
+
+    /* ---------- Accordion ---------- */
+    .accordion .item{border-top:1px solid rgba(255,255,255,0.02);padding:12px 0}
+    .accordion button{
+      background:none;border:0;color:inherit;width:100%;text-align:left;padding:6px 0;
+      display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;
+    }
+    .accordion .panel{max-height:0;overflow:hidden;transition:max-height .28s ease;padding-right:6px}
+    .accordion .panel.open{max-height:420px;margin-top:8px}
+
+    /* ---------- Glossary ---------- */
+    .glossary-search{
+      display:flex;gap:8px;margin-bottom:12px;
+    }
+    .glossary-search input{
+      flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:inherit;
+    }
+    .glossary-list{display:grid;gap:8px}
+    .glossary-term{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-size:0.95rem}
+
+    /* ---------- Quiz ---------- */
+    .quiz .question{margin:8px 0}
+    .btn{
+      padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:#022;font-weight:700;cursor:pointer;
+    }
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* ---------- Footer ---------- */
+    footer{color:var(--muted);font-size:0.9rem;margin-top:18px}
+    a.cite{color:var(--accent);text-decoration:none}
+    /* accessibility focus */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(96,165,250,0.12);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <header>
+      <div class="logo" aria-hidden="true">NB</div>
+      <div>
+        <h1>Neuroanatomy 101</h1>
+        <p class="muted">It's so much fun!!</p>
+      </div>
+    </header>
+
+    <!-- Hero  -->
+    <div class="hero card" role="region" aria-label="Introduction">
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2>What is neuroanatomy?</h2>
+            <p class="muted">Neuroanatomy is the study of the structure of the nervous system — how neurons, glia, and large-scale brain regions are organized and connected.</p>
+          </div>
+          <div style="text-align:right">
+            <div class="small muted">Quick jump:</div>
+            <nav class="nav-list" aria-label="Quick navigation">
+              <button class="pill" data-target="#regions">Regions</button>
+              <button class="pill" data-target="#cells">Cells</button>
+              <button class="pill" data-target="#tracts">Tracts</button>
+              <button class="pill" data-target="#glossary">Glossary</button>
+            </nav>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:12px">
+          Author's Note: Hello! My name is Kenza Ashworth. I hope you enjoy this brief introduction about Neuroscience!
+        </p>
+      </div>
+
+      <!-- Berkeley Brain Image -->
+      <img src="https://psychology.berkeley.edu/sites/default/files/graduate-program/shutterstock_1120901825_2.jpg"
+           alt="Digital illustration of the human brain with glowing neural connections">
+    </div>
+
+    <div class="grid">
+      <!-- main column -->
+      <main>
+
+        <!-- Major brain regions -->
+        <section id="regions" class="card" aria-labelledby="regions-heading">
+          <h2 id="regions-heading">Major brain divisions</h2>
+          <p class="muted">
+            At a gross level the brain can be divided into three primary parts: the <strong>cerebrum</strong> (largest portion), the <strong>brainstem</strong>, and the <strong>cerebellum</strong>. Each contains many specialized substructures responsible for perception, movement, autonomic control, memory, and emotion.
+          </p>
+
+          <div class="two-col" style="margin-top:10px">
+            <div>
+              <h3>1. Cerebrum</h3>
+              <p class="muted">Divided into left and right hemispheres with outer gray matter (cortex) and inner white matter. Houses frontal, parietal, temporal, and occipital lobes with distinct functional specializations (e.g., motor planning, language, sensory processing).</p>
+            </div>
+            <div>
+              <h3>2. Brainstem & cerebellum</h3>
+              <p class="muted"><strong>Brainstem</strong> (midbrain, pons, medulla) handles vital functions and cranial nerve nuclei; <strong>cerebellum</strong> coordinates balance and fine motor control and supports some cognitive functions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cells -->
+        <section id="cells" class="card" aria-labelledby="cells-heading">
+          <h2 id="cells-heading">Cells of the nervous system</h2>
+
+          <!-- SpringerNature neuron image -->
+          <img src="https://media.springernature.com/w580h326/nature-cms/uploads/collections/A84880_SREP_TOP_100_NEUROSCIENCE_HERO_IMAG_1200x675px_Proof1-808a70ae0f814e8b4c19fd1294745bac.jpg"
+               alt="Microscopic image showing neural connections and glowing axons"
+               style="width:100%;border-radius:12px;margin:10px 0;">
+
+          <p class="muted">
+            Two high-level groups of cells make up the CNS: <strong>neurons</strong> (information-processing cells) and <strong>glia</strong> (supporting and modulatory cells). Modern neuroscience recognizes glia as active partners in synapse formation, neurotransmission modulation, and immune surveillance.
+          </p>
+
+          <div class="two-col" style="margin-top:10px">
+            <div>
+              <h4>Neurons</h4>
+              <p class="muted">Excitable cells that transmit information via action potentials. Types include pyramidal neurons, interneurons, sensory neurons, and motor neurons. They connect through synapses to form circuits.</p>
+            </div>
+            <div>
+              <h4>Glia</h4>
+              <p class="muted">Major glial types: <em>astrocytes</em> (metabolic/ionic support & synapse regulation), <em>oligodendrocytes</em> (myelination of CNS axons), and <em>microglia</em> (immune surveillance & pruning). Their roles are crucial in development and disease.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:10px" class="accordion" id="cells-accordion" aria-hidden="false">
+            <div class="item">
+              <button aria-expanded="false" aria-controls="panel1">What is myelin?<span aria-hidden="true"> ➤</span></button>
+              <div id="panel1" class="panel" role="region" aria-labelledby="panel1">
+                <p class="muted">Myelin is a multilayered membrane produced by oligodendrocytes (CNS) that wraps axons to speed electrical conduction and increase efficiency.</p>
+              </div>
+            </div>
+            <div class="item">
+              <button aria-expanded="false" aria-controls="panel2">Do glia outnumber neurons?</button>
+              <div id="panel2" class="panel" role="region" aria-labelledby="panel2">
+                <p class="muted">Estimates have varied historically. Recent careful counts show the glia-to-neuron ratios vary by region; earlier claims of a 10:1 ratio have been revised. Accurate counting remains an active area of research.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- White matter tracts -->
+        <section id="tracts" class="card" aria-labelledby="tracts-heading">
+          <h2 id="tracts-heading">White-matter tracts & connectivity</h2>
+          <p class="muted">
+            White matter is composed of myelinated axons that form long-range connections between brain regions. Examples include the <strong>corpus callosum</strong> (interhemispheric connections), the <strong>corticospinal tract</strong> (motor output), and associative tracts such as the arcuate fasciculus (language pathway). The organization and integrity of these tracts are central to brain function.
+          </p>
+          <div style="margin-top:10px">
+            <ul class="muted">
+              <li><strong>Commissural fibers</strong> — connect the two hemispheres (e.g., corpus callosum).</li>
+              <li><strong>Association fibers</strong> — connect regions within the same hemisphere (e.g., arcuate fasciculus).</li>
+              <li><strong>Projection fibers</strong> — connect cortex with subcortical structures and spinal cord (e.g., corticospinal tract).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Functional areas -->
+        <section id="function" class="card" aria-labelledby="function-heading">
+          <h2 id="function-heading">Functional areas of cortex</h2>
+          <p class="muted">
+            The cerebral cortex contains specialized areas for vision, audition, language, motor control, and higher cognitive functions. Historically, Brodmann's cytoarchitectonic areas were used to map function (e.g., area 17 = primary visual cortex). Functional maps are refined continuously using modern imaging and electrophysiology.
+          </p>
+
+          <div class="two-col" style="margin-top:10px">
+            <div>
+              <h4>Primary sensory & motor areas</h4>
+              <p class="muted">Primary somatosensory and motor cortices show topographic organization (maps of the body) that are essential for precise sensation and movement.</p>
+            </div>
+            <div>
+              <h4>Association cortex</h4>
+              <p class="muted">Association areas integrate multi-sensory input and support complex cognition, including the prefrontal cortex for planning and decision-making.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- sidebar -->
+      <aside>
+        <div class="card" id="glossary" aria-labelledby="glossary-heading">
+          <h2 id="glossary-heading">Glossary</h2>
+          <div class="glossary-search">
+            <input id="glossary-input" type="search" placeholder="Search terms (e.g., astrocyte)" aria-label="Search glossary" />
+            <button id="glossary-clear" class="pill" title="Clear search">Clear</button>
+          </div>
+          <div id="glossary-list" class="glossary-list" role="list">
+            <!-- glossary items inserted by JS -->
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px" aria-labelledby="quiz-heading">
+          <h2 id="quiz-heading">Mini Quiz</h2>
+          <p class="muted small">A 3-question quick check.</p>
+          <div class="quiz" id="quiz">
+            <div class="question" data-q="1">
+              <div><strong>1.</strong> Which structure connects the two cerebral hemispheres?</div>
+              <div style="margin-top:8px">
+                <button class="pill" data-answer="a">a) Arcuate fasciculus</button>
+                <button class="pill" data-answer="b">b) Corpus callosum</button>
+                <button class="pill" data-answer="c">c) Corticospinal tract</button>
+              </div>
+            </div>
+
+            <div class="question" data-q="2" style="margin-top:12px">
+              <div><strong>2.</strong> Which glial cell forms myelin in the CNS?</div>
+              <div style="margin-top:8px">
+                <button class="pill" data-answer="a">a) Schwann cell</button>
+                <button class="pill" data-answer="b">b) Astrocyte</button>
+                <button class="pill" data-answer="c">c) Oligodendrocyte</button>
+              </div>
+            </div>
+
+            <div class="question" data-q="3" style="margin-top:12px">
+              <div><strong>3.</strong> Brodmann area 17 corresponds to which primary sensory area?</div>
+              <div style="margin-top:8px">
+                <button class="pill" data-answer="a">a) Primary visual cortex</button>
+                <button class="pill" data-answer="b">b) Primary auditory cortex</button>
+                <button class="pill" data-answer="c">c) Primary motor cortex</button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <button id="quiz-check" class="btn" aria-live="polite">Check answers</button>
+              <div id="quiz-result" class="small muted" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Want to learn more?</h3>
+          <p class="muted small">You can find way more information about Neuroscience by emailing me or messaging me on LinkedIn.</p>
+            <!-- Contact Links -->
+          <p class="muted small" style="margin-top:8px">
+          <a href="mailto:ashworth.ken@northeastern.edu" class="cite">ashworth.ken@northeastern.edu</a><br>
+          <a href="https://www.linkedin.com/in/kenza-ashworth/" target="_blank" rel="noopener noreferrer" class="cite">
+          LinkedIn: Kenza Ashworth
+        </a>
+
+        </p>
+        </div>
+
+        <!-- Link to next page-->
+        <a href="brain-map.html" class="pill">Next Page</a>
+        
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data & Glossary ----------
+    const glossaryData = [
+      {term:'Neuron', def:'An excitable cell that transmits electrical signals (action potentials) and communicates via synapses.'},
+      {term:'Astrocyte', def:'A star-shaped glial cell that regulates ions, neurotransmitter uptake, and blood–brain barrier interactions.'},
+      {term:'Oligodendrocyte', def:'A glial cell that myelinates axons in the central nervous system.'},
+      {term:'Microglia', def:'Resident immune cells of the CNS that clear debris and modulate synaptic pruning.'},
+      {term:'Corpus callosum', def:'Largest commissural fiber bundle connecting homologous regions in both hemispheres.'},
+      {term:'Arcuate fasciculus', def:'An association tract linking language-related regions in temporal and frontal lobes.'},
+      {term:'Cortex', def:'The outer layer of gray matter in the cerebrum involved in higher-level processing.'},
+    ];
+
+    function renderGlossary(list){
+      const container = document.getElementById('glossary-list');
+      container.innerHTML = '';
+      if(list.length === 0){
+        container.innerHTML = '<div class="muted small">No matches. Try another term.</div>';
+        return;
+      }
+      list.forEach(item=>{
+        const el = document.createElement('div');
+        el.className = 'glossary-term';
+        el.setAttribute('role','listitem');
+        el.innerHTML = `<strong>${item.term}</strong><div class="small muted" style="margin-top:6px">${item.def}</div>`;
+        container.appendChild(el);
+      });
+    }
+    renderGlossary(glossaryData);
+
+    // ---------- Glossary search ----------
+    const ginput = document.getElementById('glossary-input');
+    ginput.addEventListener('input', e=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) return renderGlossary(glossaryData);
+      const filtered = glossaryData.filter(it => it.term.toLowerCase().includes(q) || it.def.toLowerCase().includes(q));
+      renderGlossary(filtered);
+    });
+    document.getElementById('glossary-clear').addEventListener('click', ()=>{
+      ginput.value=''; ginput.focus(); renderGlossary(glossaryData);
+    });
+
+    // ---------- Accordion behavior ----------
+    document.querySelectorAll('.accordion .item button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const open = panel.classList.contains('open');
+        // toggle
+        panel.classList.toggle('open', !open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    });
+
+    // ---------- Navigation pills (jump) ----------
+    document.querySelectorAll('.pill[data-target]').forEach(p=>{
+      p.addEventListener('click', ()=>{
+        const id = p.dataset.target;
+        const el = document.querySelector(id);
+        if(el){
+          el.scrollIntoView({behavior:'smooth',block:'start'});
+          el.querySelector('h2')?.focus?.();
+        }
+      });
+    });
+
+    // ---------- Quiz logic ----------
+    const answers = {1:'b',2:'c',3:'a'};
+    document.querySelectorAll('#quiz .question').forEach(qDiv=>{
+      qDiv.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-answer]');
+        if(!btn) return;
+        // highlight selection
+        qDiv.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        qDiv.dataset.selected = btn.dataset.answer;
+      });
+    });
+    document.getElementById('quiz-check').addEventListener('click', ()=>{
+      let correct = 0, total = 3;
+      document.querySelectorAll('#quiz .question').forEach(q=>{
+        const id = q.dataset.q;
+        const sel = q.dataset.selected;
+        if(sel === answers[id]) correct++;
+      });
+      const pct = Math.round((correct/total)*100);
+      const result = document.getElementById('quiz-result');
+      result.textContent = `You got ${correct} / ${total} correct (${pct}%).`;
+    });
+
+    // ---------- small accessibility helpers ----------
+    // Allow keyboard activation for pill buttons
+    document.querySelectorAll('.pill').forEach(pb => {
+      pb.setAttribute('tabindex','0');
+      pb.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pb.click(); }
+      });
+    });
+
+    // Focus outlines for headings when jumped to
+    document.querySelectorAll('main h2, aside h2').forEach(h=>{
+      h.setAttribute('tabindex','-1');
+    });
+
+    // Make external citation links clickable (they are provided as inline citations for traceability)
+    // (No direct urls appear; these are references rendered in the references section.)
+  </script>
+</body>
+</html>

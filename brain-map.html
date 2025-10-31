@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brain Map — Interactive Labels</title>
+  <meta name="description" content="Interactive labeled brain map to explore the major lobes and regions of the human brain." />
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #0f1724;
+      color: #e6eef6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 20px 0;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+    a.back {
+      color: #7dd3fc;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .map-container {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+    }
+    .map-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+    .hotspot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+    }
+    .tooltip {
+      position: absolute;
+      background: rgba(15, 23, 36, 0.95);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e6eef6;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      width: 180px;
+      display: none;
+      z-index: 5;
+    }
+    .tooltip.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back">← Back to main page</a>
+  <h1>Explore the Areas of the Brain</h1>
+
+  <div class="map-container">
+    <img src="https://i.pinimg.com/736x/2b/92/82/2b9282ecd1db3a948fd2c95dbaaeab8c.jpg" alt="Labeled areas of the brain" />
+
+    <!-- Hotspot buttons  -->
+    <button class="hotspot" style="top:35%; left:34%;" data-label="frontal"> </button>
+    <button class="hotspot" style="top:35%; left:60%;" data-label="parietal"> </button>
+    <button class="hotspot" style="top:62%; left:45%;" data-label="temporal"> </button>
+    <button class="hotspot" style="top:49%; left:78%;" data-label="occipital"> </button>
+    <button class="hotspot" style="top:72%; left:65%;" data-label="cerebellum"> </button>
+    <button class="hotspot" style="top:75%; left:50%;" data-label="brainstem"> </button>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+  </div>
+
+  <script>
+    const info = {
+      frontal: "Frontal Lobe — involved in reasoning, planning, speech, movement, emotions, and problem-solving.",
+      parietal: "Parietal Lobe — processes sensory input and spatial orientation.",
+      temporal: "Temporal Lobe — involved in auditory perception, memory, and emotion.",
+      occipital: "Occipital Lobe — main visual processing center of the brain.",
+      cerebellum: "Cerebellum — coordinates movement, posture, and balance.",
+      brainstem: "Brainstem — manages breathing, heart rate, blood pressure, and sleep."
+    };
+
+    const tooltip = document.getElementById('tooltip');
+    const hotspots = document.querySelectorAll('.hotspot');
+
+    hotspots.forEach(h => {
+      h.addEventListener('click', e => {
+        const label = h.dataset.label;
+        const rect = h.getBoundingClientRect();
+        tooltip.textContent = info[label];
+        tooltip.style.top = `${rect.top + window.scrollY - 300}px`;
+        tooltip.style.left = `${rect.left + window.scrollX - 250}px`;
+        tooltip.classList.add('visible');
+      });
+    });
+
+    // Hide tooltip when clicking elsewhere
+    document.addEventListener('click', e => {
+      if (!e.target.classList.contains('hotspot')) {
+        tooltip.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
